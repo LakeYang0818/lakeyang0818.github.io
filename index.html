@@ -295,7 +295,7 @@
     <div>
     <p>I am a Visiting Researcher in the <a href="https://www.imperial.ac.uk/complex-multiscale-systems/our-group/international-visiting-students/ms-lake-yang/">Complex Multiscale Systems Group</a> at Imperial College London, working with Prof. Serafim Kalliadasis in the Department of Chemical Engineering, and a Quantitative Analyst at UBS in London. I graduated from the University of Manchester with a First Class BSc in Mathematics with Financial Mathematics.</p>
     <p>My research is in physics-informed and structure-preserving machine learning for dynamical systems. I want learned models that generalise beyond the trajectories they were trained on, respect conservation laws over long horizons, and stay stable when used for PDE-based simulation. Waves and fluids are my favourite systems to work with: the water behind this page is the 2D wave equation, solved live in your browser with a finite-difference scheme.</p>
-    <p>A second line of work studies the geometry of multi-agent interaction, using Ollivier&ndash;Ricci curvature and Ricci flow on interaction graphs as forward-looking signals of collective behaviour such as herding. A direction I am keen to pursue is bringing these models into control and autonomy, where learned dynamics that stay physically consistent over long horizons are a natural ingredient for predictive, disturbance-aware control of robotic and multi-agent systems.</p>
+    <p>A second line of work studies the geometry of multi-agent interaction. In GeomHerd (AAAI 2027), I build graphs from agents&rsquo; actions and use a curvature statistic on them to detect herding before it shows up in prices. A direction I am keen to pursue is bringing these models into control and autonomy, where learned dynamics that stay physically consistent over long horizons are a natural ingredient for predictive, disturbance-aware control of robotic and multi-agent systems.</p>
     <p>Alongside research, I build production AI systems at UBS, including agentic and retrieval-augmented platforms used by global markets teams. That work has taught me to engineer reliable, well-tested machine-learning software, and I bring the same habits to my research code.</p>
     </div>
     <!-- Photo: photo.jpg sits next to this page. To change it, upload a new file with the same name. -->
@@ -311,7 +311,7 @@
       <li>Structure-preserving and physics-informed learning for high-dimensional dynamical systems</li>
       <li>Neural ODEs and physics-informed neural networks: generalisation across initial conditions, long-horizon stability and conservation laws</li>
       <li>Wave propagation and fluid dynamics: PDE simulation with learned models</li>
-      <li>Geometry of multi-agent interaction: Ricci curvature and Ricci flow on interaction graphs as early-warning signals of collective behaviour</li>
+      <li>Geometry of multi-agent interaction: curvature on agent-interaction graphs for detecting collective behaviour such as herding</li>
       <li>Learned dynamics for robotic control and multi-agent systems</li>
     </ul>
     <p class="aside">Applications so far include fluid dynamics, electromagnetics and complex systems.</p>
@@ -321,8 +321,8 @@
     <h2>News</h2>
     <!-- To add news: copy one <li>...</li> line, paste it at the top of this list and change the date and text. -->
     <ul class="rows">
+      <li><span class="when">Dec 2026</span><p>GeomHerd accepted to the AAAI 2027 Main Technical Track.</p></li>
       <li><span class="when">Sep 2026</span><p>Named a winner of the <a href="https://wearetechwomen.com/lake-jiayu-yang/">TechWomen100 Awards 2026</a>.</p></li>
-      <li><span class="when">2026</span><p>GeomHerd advanced to Phase 2 of the AAAI 2027 review.</p></li>
       <li><span class="when">2026</span><p>MPINeuralODE accepted at the AI4Physics Workshop, ICML 2026.</p></li>
       <li><span class="when">May 2026</span><p>Preprints of <a href="https://arxiv.org/abs/2605.13305">MPINeuralODE</a> and <a href="https://arxiv.org/abs/2605.11645">GeomHerd</a> released on arXiv.</p></li>
       <li><span class="when">Aug 2025</span><p>Joined the Complex Multiscale Systems Group at Imperial College London as a Visiting Researcher.</p></li>
@@ -333,6 +333,32 @@
   <section class="block" id="publications">
     <h2>Publications</h2>
     <ul class="pubs">
+
+      <li class="pub">
+        <div><span class="tag">AAAI</span><span class="year">2027</span></div>
+        <div>
+          <!-- Camera-ready title as committed in the author response (drops "Forward-Looking"); confirm against the final PDF. -->
+          <p class="pub-title">Curvature Precedes Price: GeomHerd for Herding Detection on Agent-Interaction Graphs</p>
+          <p class="authors"><strong>L. Yang</strong>, J. Su, J. Zeng, W. Lu, X. Qian, W. Zhang, C. Wu, D. Jin</p>
+          <p class="where">AAAI 2027, Main Technical Track (accepted)</p>
+          <div class="actions">
+            <a class="btn" href="https://arxiv.org/abs/2605.11645">arXiv</a>
+            <button class="btn" type="button" aria-expanded="false" aria-controls="abs-geo">Abstract</button>
+            <button class="btn" type="button" aria-expanded="false" aria-controls="bib-geo">BibTeX</button>
+          </div>
+          <div class="reveal" id="abs-geo" hidden><p>Standard herding diagnostics, such as CSAD return dispersion and curvature on price-correlation graphs, register coordination only after it has moved prices. GeomHerd measures it one layer upstream. It builds dynamic graphs from windowed agreement between agents&rsquo; actions, computes a signed edge statistic adapted from Ollivier&ndash;Ricci curvature, and raises alarms with a CUSUM sequential detector. On the Cividino&ndash;Sornette continuous-spin market model, the agent-graph alarm fires before the price-graph alarm on the same trajectory, by a median of 30 steps (95% CI [20, 40]; n = 108; sign-flip p = 1.7&times;10<sup>&minus;4</sup>). Because it needs only agent actions, the same pipeline runs on the Vicsek flocking model, where price-based baselines cannot be constructed.</p></div>
+          <div class="reveal" id="bib-geo" hidden><pre>@inproceedings{yang2027geomherd,
+  title     = {Curvature Precedes Price: {GeomHerd} for Herding Detection
+               on Agent-Interaction Graphs},
+  author    = {Yang, L. and Su, J. and Zeng, J. and Lu, W. and Qian, X. and
+               Zhang, W. and Wu, C. and Jin, D.},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  eprint    = {2605.11645},
+  archivePrefix = {arXiv}
+}</pre></div>
+        </div>
+      </li>
 
       <li class="pub">
         <div><span class="tag">ICML-W</span><span class="year">2026</span></div>
@@ -356,30 +382,6 @@
   year      = {2026},
   eprint    = {2605.13305},
   archivePrefix = {arXiv}
-}</pre></div>
-        </div>
-      </li>
-
-      <li class="pub">
-        <div><span class="tag">Preprint</span><span class="year">2026</span></div>
-        <div>
-          <p class="pub-title">GeomHerd: A Forward-looking Herding Quantification via Ricci Flow Geometry on Agent Interactive Simulations</p>
-          <p class="authors"><strong>L. Yang</strong>, J. Su, J. Zeng, W. Lu, X. Qian, W. Zhang, C. Wu, D. Jin</p>
-          <!-- After the AAAI decision (30 Nov 2026), update the line below, the tag above and the News list. -->
-          <p class="where">Under review at AAAI 2027 (advanced to Phase 2)</p>
-          <div class="actions">
-            <a class="btn" href="https://arxiv.org/abs/2605.11645">arXiv</a>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="abs-geo">Abstract</button>
-            <button class="btn" type="button" aria-expanded="false" aria-controls="bib-geo">BibTeX</button>
-          </div>
-          <div class="reveal" id="abs-geo" hidden><p>GeomHerd detects herding in multi-agent simulations from the geometry of agent interaction. It builds interaction graphs from windowed action agreement, measures Ollivier&ndash;Ricci curvature with lazy random-walk kernels, and tracks a mean-curvature signal whose Ricci-flow dynamics reach a singularity time. A mean-field result links this geometric signal to the CSAD herding measure used in empirical finance. Applications include algorithmic herding, crowding and AI-monoculture systemic risk.</p></div>
-          <div class="reveal" id="bib-geo" hidden><pre>@article{yang2026geomherd,
-  title   = {GeomHerd: A Forward-looking Herding Quantification via Ricci Flow
-             Geometry on Agent Interactive Simulations},
-  author  = {Yang, L. and Su, J. and Zeng, J. and Lu, W. and Qian, X. and
-             Zhang, W. and Wu, C. and Jin, D.},
-  journal = {arXiv preprint arXiv:2605.11645},
-  year    = {2026}
 }</pre></div>
         </div>
       </li>
@@ -455,7 +457,7 @@
 <footer class="wrap site-foot">
   <div class="wave-rule" aria-hidden="true"></div>
   <p>Email is the best way to reach me: l.yang1 [at] imperial.ac.uk or lakeyang818 [at] gmail.com</p>
-  <p>Last updated November 2026</p>
+  <p>Last updated December 2026</p>
 </footer>
 
 <script>
